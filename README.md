@@ -31,7 +31,7 @@ Potrebuješ nameščen [Docker Desktop](https://www.docker.com/products/docker-d
 
 ```bash
 # 1. Prenesi projekt
-git clone https://github.com/<uporabnik>/meme-generator.git
+git clone https://github.com/WhiteBread3000/meme-generator.git
 cd meme-generator
 
 # 2. Zgradi Docker sliko (image)
