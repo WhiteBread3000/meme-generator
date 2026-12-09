@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="subtitle">Naloži sliko, vpiši zgornji in spodnji tekst in ustvari svoj meme.</p>
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+<form action="{{ url_for('generate') }}" method="post" enctype="multipart/form-data" class="card">
+    <label for="image">Slika</label>
+    <input type="file" id="image" name="image" accept="image/*" required>
+    <img id="preview" alt="" hidden>
+
+    <label for="top_text">Zgornji tekst</label>
+    <input type="text" id="top_text" name="top_text" maxlength="120"
+           placeholder="npr. KO PROGRAM DELA">
+
+    <label for="bottom_text">Spodnji tekst</label>
+    <input type="text" id="bottom_text" name="bottom_text" maxlength="120"
+           placeholder="npr. SAMO V DOCKERJU">
+
+    <button type="submit">Ustvari meme</button>
+</form>
+
+<script>
+    // Show a small preview of the chosen image before uploading.
+    document.getElementById("image").addEventListener("change", function () {
+        const preview = document.getElementById("preview");
+        const file = this.files[0];
+        if (file) {
+            preview.src = URL.createObjectURL(file);
+            preview.hidden = false;
+        } else {
+            preview.hidden = true;
+        }
+    });
+</script>
+{% endblock %}

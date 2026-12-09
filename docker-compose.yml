@@ -1,0 +1,10 @@
+services:
+  meme-generator:
+    build: .
+    image: meme-generator
+    container_name: meme-generator
+    ports:
+      - "5000:5000"   # <port on your computer>:<port inside the container>
+    environment:
+      - PORT=5000
+    restart: unless-stopped

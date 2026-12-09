@@ -1,0 +1,11 @@
+# Files that should NOT be copied into the Docker image
+.git
+.github
+__pycache__
+*.pyc
+venv
+.venv
+.vscode
+.idea
+*.md
+screenshots

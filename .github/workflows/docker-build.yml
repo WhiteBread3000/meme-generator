@@ -1,0 +1,37 @@
+name: Docker build
+
+# Runs on every push and pull request
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Build the Docker image
+        run: docker build -t meme-generator .
+
+      - name: Start the container
+        run: docker run -d --name meme -p 5000:5000 meme-generator
+
+      - name: Check that the app responds
+        run: |
+          for i in $(seq 1 15); do
+            if curl -fs http://localhost:5000/ > /dev/null; then
+              echo "App is running in Docker"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "App did not respond"
+          docker logs meme
+          exit 1
+
+      - name: Show container logs
+        if: always()
+        run: docker logs meme || true

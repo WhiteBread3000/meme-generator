@@ -1,0 +1,101 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #f2f4f7;
+    color: #1d2330;
+}
+
+.docker-banner {
+    padding: 10px 16px;
+    text-align: center;
+    font-weight: 600;
+}
+.docker-banner.ok   { background: #1d63ed; color: #fff; }   /* Docker blue */
+.docker-banner.warn { background: #f5b301; color: #1d2330; }
+.docker-banner code {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+h1 { margin: 8px 0 4px; font-size: 2rem; }
+.subtitle { margin-top: 0; color: #5a6475; }
+
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+form label {
+    display: block;
+    font-weight: 600;
+    margin: 14px 0 6px;
+}
+form label:first-child { margin-top: 0; }
+
+input[type="text"], input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccd2dc;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+#preview {
+    display: block;
+    max-width: 100%;
+    max-height: 240px;
+    margin-top: 10px;
+    border-radius: 8px;
+}
+
+button, .button {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #1d63ed;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+button:hover, .button:hover { background: #164fc0; }
+.button.secondary { background: #e3e7ee; color: #1d2330; }
+.button.secondary:hover { background: #d2d8e2; }
+
+.result img {
+    display: block;
+    max-width: 100%;
+    margin: 0 auto;
+    border-radius: 8px;
+}
+.result .meta { text-align: center; color: #5a6475; font-size: 0.9rem; }
+.result .actions { display: flex; gap: 10px; justify-content: center; }
+
+.error {
+    background: #fde8e8;
+    color: #9b1c1c;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+}
+
+footer {
+    text-align: center;
+    color: #8a93a3;
+    font-size: 0.85rem;
+    padding: 20px;
+}
